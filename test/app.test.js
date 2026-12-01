@@ -32,6 +32,11 @@ test('omite la inferencia sin coincidencias y valida las citas', async () => {
   const invalid = await answerQuestion({ question, documents }, async () => 'Cita inexistente [9].');
   assert.equal(invalid.status, 'sources_only');
   assert.equal(invalid.sources[0].id, 1);
+  const uncited = await answerQuestion({ question, documents }, async () => 'El plazo es de 14 días.');
+  assert.equal(uncited.answer, 'El plazo es de 14 días. [1]');
+  const ambiguous = await answerQuestion({ question: '¿Cuántos días tarda el reembolso?', documents }, async () => 'El plazo es de 14 días.');
+  assert.equal(ambiguous.sources.length, 2);
+  assert.equal(ambiguous.status, 'sources_only');
 });
 
 test('envía los fragmentos al generador y reutiliza el modelo', async () => {
