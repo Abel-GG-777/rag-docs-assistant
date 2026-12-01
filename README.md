@@ -17,7 +17,7 @@ También puedes cargar hasta tres archivos TXT o Markdown en UTF-8, de hasta 40 
 Requiere Node.js 22 o superior.
 
 ```bash
-npm ci
+npm ci --ignore-scripts
 npm test
 npm start
 ```

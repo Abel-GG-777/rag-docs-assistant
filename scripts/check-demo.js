@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 
-const site = process.argv[2];
+const site = `${process.argv[2].replace(/\/$/, '')}/`;
 const release = await fetch(new URL(`release.json?sha=${process.env.GITHUB_SHA}`, site));
 assert.equal(release.status, 200);
 assert.equal((await release.json()).sha, process.env.GITHUB_SHA);
