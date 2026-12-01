@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Haz preguntas sobre tus archivos de texto y comprueba los fragmentos que respaldan la respuesta.">
+    <title>Asistente de documentos</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" type="module"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Asistente de documentos</h1>
+        <p>Haz preguntas sobre tus archivos y consulta las fuentes de cada respuesta.</p>
+      </header>
+
+      <div class="workspace">
+        <section class="panel documents" aria-labelledby="documents-heading">
+          <h2 id="documents-heading">Documentos</h2>
+          <p id="file-limits">Hasta 3 archivos TXT o Markdown en UTF-8, de 40 KB cada uno. Se procesan en tu navegador.</p>
+          <label class="file-picker" for="files">Seleccionar archivos</label>
+          <input type="file" id="files" accept=".txt,.md" aria-describedby="file-limits" multiple>
+          <div class="file-list">
+            <p id="empty-documents">Sin documentos cargados.</p>
+            <ul id="document-list" aria-label="Archivos activos" hidden></ul>
+          </div>
+          <button class="secondary" id="load-example" type="button">Cargar ejemplo</button>
+          <p id="document-status" class="status" role="status"></p>
+        </section>
+
+        <section class="panel consultation" aria-labelledby="consultation-heading">
+          <h2 id="consultation-heading">Consulta</h2>
+          <form id="question-form">
+            <label for="question">Tu pregunta</label>
+            <textarea id="question" name="question" required rows="3" maxlength="350"
+              placeholder="¿Cuál es el plazo para solicitar un reembolso?"></textarea>
+            <button type="submit" id="ask" disabled>Consultar documentos</button>
+          </form>
+          <p class="model-note">La primera consulta con evidencia descarga un modelo de unos 512 MB en la memoria de esta pestaña.</p>
+          <p id="query-status" class="status" role="status"></p>
+
+          <div class="result" id="result" aria-live="polite" hidden>
+            <h3>Respuesta</h3>
+            <p id="answer"></p>
+            <div id="evidence" hidden>
+              <h3>Fragmentos recuperados</h3>
+              <div id="sources"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
