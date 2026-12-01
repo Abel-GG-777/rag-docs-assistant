@@ -15,6 +15,7 @@ try {
   });
   await page.goto(site);
   await page.getByRole('button', { name: 'Cargar ejemplo' }).click();
+  await page.getByText('Ejemplo cargado.', { exact: true }).waitFor();
   const question = page.getByRole('textbox', { name: 'Tu pregunta' });
   const ask = page.getByRole('button', { name: 'Consultar documentos' });
   await question.fill('¿Dónde queda Saturno?');
@@ -22,7 +23,9 @@ try {
   await page.getByText('No encontré información suficiente para responder en los documentos.').waitFor();
   await question.fill('¿Cuál es el plazo para solicitar un reembolso?');
   await ask.click();
-  await page.locator('#result').waitFor({ timeout: 480_000 });
+  const inferenceError = page.locator('#query-status').filter({ hasText: 'No se pudo' });
+  await page.locator('#result').or(inferenceError).waitFor({ timeout: 480_000 });
+  assert.equal(await inferenceError.count(), 0, await page.locator('#query-status').textContent());
   const answer = await page.locator('#answer').innerText();
   assert.match(answer, /\b14\s+d[ií]as\b/iu);
   assert.match(answer, /\[1\]/);
