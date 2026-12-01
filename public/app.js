@@ -29,7 +29,8 @@ function ask(prompt) {
         resolve(data.result);
       }
     };
-    worker.onerror = () => {
+    worker.onerror = (event) => {
+      console.error('Error al iniciar el motor RAG:', event.message);
       worker.terminate();
       worker = undefined;
       reject(new Error('No se pudo iniciar el modelo en este navegador.'));

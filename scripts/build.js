@@ -8,7 +8,7 @@ const groups = {
   'public/': ['index.html', 'app.js', 'styles.css', 'examples.json'],
   'src/': ['worker.js', 'model.js', 'retrieval.js', 'rag.js'],
   'node_modules/@huggingface/transformers/dist/': [
-    'transformers.web.min.js', 'ort-wasm-simd-threaded.jsep.mjs', 'ort-wasm-simd-threaded.jsep.wasm',
+    'transformers.min.js', 'ort-wasm-simd-threaded.jsep.mjs', 'ort-wasm-simd-threaded.jsep.wasm',
   ],
 };
 

@@ -1,4 +1,4 @@
-import { env, pipeline } from './vendor/transformers.web.min.js';
+import { env, pipeline } from './vendor/transformers.min.js';
 import { createGenerator } from './model.js';
 import { answerQuestion } from './rag.js';
 
